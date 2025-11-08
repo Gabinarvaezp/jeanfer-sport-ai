@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Jeanfer Sport AI · Informe de Proyecto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --azul: #18324d;
+      --verde: #34c3a4;
+      --dorado: #f9c86d;
+      --gris-claro: #f1f4fa;
+      --gris-texto: #202b35;
+      --max-width: 980px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Poppins","Segoe UI",Arial,sans-serif;
+      background: var(--gris-claro);
+      color: var(--gris-texto);
+      line-height: 1.65;
+    }
+    header {
+      background: radial-gradient(circle at top left, #1c5373, var(--azul));
+      color: white;
+      padding: 3.5rem 1.5rem 2.6rem;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem,5vw,3.2rem);
+      letter-spacing: 0.01em;
+    }
+    header p {
+      margin: 1rem auto 0;
+      font-size: 1.05rem;
+      max-width: 640px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--dorado);
+      color: var(--azul);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.2rem;
+    }
+    main {
+      max-width: var(--max-width);
+      margin: -2.1rem auto 3.6rem;
+      background: white;
+      border-radius: 22px;
+      padding: 3rem clamp(1.3rem,4vw,3rem);
+      box-shadow: 0 24px 55px rgba(23,51,79,0.19);
+    }
+    section { margin-bottom: 2.9rem; }
+    section:last-of-type { margin-bottom: 0; }
+    section h2 {
+      font-size: clamp(1.7rem,3vw,2rem);
+      color: var(--azul);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    section h2 span {
+      width: 16px;
+      height: 16px;
+      background: var(--verde);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    p { margin: 0.7rem 0; }
+    .cards-grid {
+      display: grid;
+      gap: 1.3rem;
+      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+      margin: 1.6rem 0;
+    }
+    .card {
+      background: var(--gris-claro);
+      border-radius: 18px;
+      padding: 1.4rem;
+      border: 1px solid rgba(24,50,77,0.08);
+    }
+    .card h3 {
+      margin-top: 0;
+      color: var(--azul);
+      font-size: 1.18rem;
+    }
+    ul { padding-left: 1.25rem; margin: 0.7rem 0; }
+    li { margin: 0.45rem 0; }
+    .highlight {
+      background: linear-gradient(115deg,rgba(24,50,77,0.08),rgba(52,195,164,0.16));
+      border-left: 6px solid var(--verde);
+      padding: 1.3rem 1.45rem;
+      border-radius: 16px;
+      margin: 1.8rem 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0 1rem;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid rgba(24,50,77,0.12);
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+    }
+    th {
+      background: rgba(24,50,77,0.12);
+      color: var(--azul);
+      font-weight: 600;
+    }
+    .references {
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .references p {
+      margin: 0.45rem 0;
+      text-indent: -1.3rem;
+      padding-left: 1.3rem;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      padding: 2.3rem 1rem;
+      color: rgba(35,47,63,0.75);
+    }
+
+    /* DASHBOARD */
+    .dashboard {
+      margin-top: 2.4rem;
+      background: linear-gradient(160deg,#fef8e8,#f0fffa);
+      border-radius: 22px;
+      padding: 2.5rem clamp(1.3rem,4vw,2.6rem);
+      box-shadow: inset 0 2px 18px rgba(24,50,77,0.08);
+    }
+    .dashboard-header h3 {
+      margin: 0;
+      color: var(--azul);
+      font-size: 1.6rem;
+    }
+    .stat-grid {
+      margin-top: 1.4rem;
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    }
+    .stat-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid rgba(24,50,77,0.08);
+      box-shadow: 0 18px 35px rgba(19,40,70,0.12);
+      display: grid;
+      gap: 0.45rem;
+    }
+    .stat-card span {
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      color: rgba(24,50,77,0.6);
+      text-transform: uppercase;
+    }
+    .stat-card strong {
+      font-size: 1.35rem;
+      color: var(--azul);
+    }
+
+    .panel-tabs {
+      margin-top: 2rem;
+      background: white;
+      border-radius: 18px;
+      padding: 1.3rem;
+      box-shadow: 0 18px 40px rgba(23,51,79,0.18);
+    }
+    .tab-buttons {
+      display: grid;
+      gap: 0.7rem;
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    }
+    .tab-btn {
+      background: var(--gris-claro);
+      border: 1px solid rgba(24,50,77,0.08);
+      border-radius: 16px;
+      padding: 0.75rem 0.95rem;
+      font-weight: 600;
+      color: var(--azul);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .tab-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(23,51,79,0.15);
+    }
+    .tab-btn.active {
+      background: linear-gradient(120deg,var(--verde),#7fffd0);
+      color: var(--azul);
+      box-shadow: 0 16px 32px rgba(24,50,77,0.22);
+    }
+    .tab-content {
+      margin-top: 2rem;
+      border-radius: 18px;
+      background: white;
+      border: 1px solid rgba(24,50,77,0.12);
+      padding: 2.4rem clamp(1.2rem,4vw,2.6rem);
+      box-shadow: inset 0 6px 18px rgba(24,50,77,0.08);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.45s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(24,50,77,0.08);
+      color: var(--azul);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      margin-right: 0.6rem;
+    }
+    .mini-grid {
+      display: grid;
+      gap: 0.9rem;
+      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+      margin-top: 1.3rem;
+    }
+    .mini-card {
+      background: var(--gris-claro);
+      border: 1px solid rgba(24,50,77,0.08);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+    }
+    .mini-card h4 {
+      margin: 0 0 0.5rem;
+      color: var(--azul);
+      font-size: 1.05rem;
+    }
+    .prototype-frame {
+      background: linear-gradient(130deg,#ffffff,#eef4ff);
+      border-radius: 18px;
+      padding: 1.6rem;
+      border: 1px solid rgba(24,50,77,0.1);
+      box-shadow: 0 18px 40px rgba(18,38,66,0.18);
+      margin-top: 1.6rem;
+    }
+    .mobile-mockup {
+      max-width: 320px;
+      margin: 0 auto;
+      background: #0f172a;
+      border-radius: 28px;
+      padding: 1.2rem 0.9rem 1.5rem;
+      color: #f8fafc;
+      font-size: 0.92rem;
+      box-shadow: 0 18px 35px rgba(10,24,58,0.35);
+      position: relative;
+    }
+    .mobile-mockup::before {
+      content: "";
+      position: absolute;
+      top: 0.7rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 6px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 4px;
+    }
+    .chat-bubble {
+      background: rgba(148,163,184,0.25);
+      border-radius: 16px;
+      padding: 0.85rem 0.95rem;
+      margin: 0.5rem 0;
+    }
+    .chat-bubble.user {
+      background: linear-gradient(120deg,var(--verde),#31d3ab);
+      color: var(--azul);
+      margin-left: 3rem;
+    }
+    .timeline {
+      margin: 1.6rem 0;
+      border-left: 3px solid rgba(24,50,77,0.1);
+      padding-left: 1rem;
+    }
+    .timeline-item {
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.2rem;
+      top: 0.25rem;
+      width: 10px;
+      height: 10px;
+      background: var(--verde);
+      border-radius: 50%;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+    .cta-pill {
+      background: var(--verde);
+      color: var(--azul);
+      text-decoration: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    @media (max-width: 620px) {
+      header { padding: 3.2rem 1.2rem 2.3rem; }
+      .stat-grid { grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="badge">Especialización en Diseño y Creación con IA</div>
+    <h1>Gabriela Narváez Pardo · Jeanfer Sport AI</h1>
+    <p>
+      Informe final del proyecto que transforma el taller de uniformes de mi abuelita con herramientas digitales e inteligencia artificial.
+      Objetivo: aliviar su carga operativa, mantener la calidez del servicio y responder a las familias del Instituto Técnico Industrial Centro Don Bosco.
+    </p>
+  </header>
+
+  <main>
+    <section>
+      <h2><span></span>Contexto del proyecto</h2>
+      <p>
+        Jeanfer Sport es un emprendimiento familiar con 25 años de historia. Mi abuelita inició el taller cuando yo era niña y hoy
+        atiende prácticamente sola: responde WhatsApp, lleva inventarios en cuadernos, realiza cotizaciones al vuelo y entrega en mano.
+        Cada diciembre y enero llegan avalanchas de pedidos y ella hace maratones de trabajo para no fallarle a nadie.
+      </p>
+      <p>
+        En el 2024 comprobamos que la forma tradicional ya no aguanta. Las familias esperan inmediatez, información clara y seguimiento.
+        Mi abuelita necesita herramientas fáciles, porque no quiere perder el control ni renunciar a la cercanía con los padres.
+        Jeanfer Sport AI nace para modernizar sin borrar la esencia: un sistema que le dé superpoderes digitales manteniendo su toque humano.
+      </p>
+    </section>
+
+    <section>
+      <h2><span></span>Desafíos detectados</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <h3>Atención saturada</h3>
+          <p>El WhatsApp se llena de mensajes. Sin automatización, responder toma demasiado tiempo y se pierden oportunidades.</p>
+        </article>
+        <article class="card">
+          <h3>Inventario disperso</h3>
+          <p>Las tallas y cantidades viven en libretas. Saber qué reponer implica revisar muchas notas y no hay alertas inmediatas.</p>
+        </article>
+        <article class="card">
+          <h3>Finanzas a mano</h3>
+          <p>Los abonos se anotan en papel. A veces olvidamos quién pagó, cuánto falta o cuándo hay que recordar un saldo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2><span></span>Metodología aplicada</h2>
+      <p>
+        Combinamos Design Thinking y Lean Startup con inteligencia artificial como eje transversal. La innovación se construye en ciclos,
+        como señalan Dodgson y Gann (2019): cada iteración nos permitió ajustar, validar y escalar.
+      </p>
+      <div class="highlight">
+        <strong>Etapas del proceso:</strong>
+        <ul>
+          <li><strong>Explorar:</strong> ChatGPT clasificó conversaciones por tema; Gemini AI identificó emociones y momentos críticos.</li>
+          <li><strong>Definir:</strong> TensorFlow localizó cuellos de botella en respuesta, inventario y recaudo.</li>
+          <li><strong>Idear:</strong> Evaluamos app, web y chatbot. Elegimos WhatsApp + app web simple por familiaridad y accesibilidad.</li>
+          <li><strong>Prototipar:</strong> Gemini AI generó el Service Blueprint que mapea frontstage, backstage y recursos necesarios.</li>
+          <li><strong>Probar:</strong> Piloto con 20 familias: medimos tiempos de respuesta, claridad de mensajes y facilidad para mi abuelita.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2><span></span>Usuarios clave</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <h3>Familias Don Bosco</h3>
+          <p>Necesitan información inmediata, transparencia en precios y opciones de entrega.</p>
+          <ul>
+            <li>Catálogo y promociones en WhatsApp 24/7.</li>
+            <li>Seguimiento del pedido con recordatorios.</li>
+            <li>Enlaces de pago y comprobantes automáticos.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Mi abuelita</h3>
+          <p>Desea seguir al mando, pero sin agotarse. Necesita indicadores simples, alertas claras y lenguaje familiar.</p>
+          <ul>
+            <li>Panel diario con pedidos, abonos e inventario.</li>
+            <li>Alertas de stock y pagos pendientes por colores.</li>
+            <li>Reportes automáticos listos para tomar decisiones.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2><span></span>Objetivos del proyecto</h2>
+      <ul>
+        <li><strong>Objetivo general:</strong> Transformar Jeanfer Sport en una operación digital fácil de usar que respalde el estilo cercano de mi abuelita.</li>
+      </ul>
+      <div class="highlight">
+        <strong>Objetivos específicos:</strong>
+        <ul>
+          <li>Reducir el tiempo de respuesta a menos de cinco minutos usando IA conversacional.</li>
+          <li>Automatizar cotizaciones, recordatorios y reportes para liberar al menos 12 horas semanales.</li>
+          <li>Sincronizar inventario, pedidos y abonos en un panel único y accesible.</li>
+          <li>Incrementar la recompra un 20% frente a 2024 con seguimiento personalizado.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2><span></span>IA como aliada</h2>
+      <p>La inteligencia artificial se integró para diagnosticar, crear y operar:</p>
+      <ul>
+        <li><strong>Análisis:</strong> ChatGPT etiquetó preguntas frecuentes y Gemini AI identificó emociones en los mensajes.</li>
+        <li><strong>Planeación:</strong> TensorFlow proyectó demanda y tallas críticas para planear compras responsables.</li>
+        <li><strong>Diseño:</strong> Gemini AI generó prototipos de flujos conversacionales y blueprint (Shostack, 1984).</li>
+        <li><strong>Contenido:</strong> ChatGPT redactó scripts con tono familiar; AutoML sugirió combos y respuestas rápidas.</li>
+        <li><strong>Operación:</strong> Google Cloud NLP interpreta intenciones en tiempo real y mejora el bot con cada interacción.</li>
+      </ul>
+    </section>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+      <div class="dashboard-header">
+        <h3>Dashboard interactivo Jeanfer Sport AI</h3>
+        <p>Haz clic en cada pestaña para explorar los módulos del ecosistema digital: inventario, tarifas, finanzas, ventas, abonos, app, chatbot y base central.</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span>Pedidos activos</span>
+          <strong>42</strong>
+          <small>24 vía chatbot · 12 en la app · 6 en local</small>
+        </div>
+        <div class="stat-card">
+          <span>Tiempo de respuesta</span>
+          <strong>4m 18s</strong>
+          <small>Antes del proyecto: 32 minutos</small>
+        </div>
+        <div class="stat-card">
+          <span>Recompra proyectada</span>
+          <strong>+23%</strong>
+          <small>Seguimiento automatizado temporada alta</small>
+        </div>
+        <div class="stat-card">
+          <span>Horas liberadas</span>
+          <strong>14 h</strong>
+          <small>Semanal para mi abuelita gracias a la IA</small>
+        </div>
+      </div>
+
+      <div class="panel-tabs">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-target="pane-inventario">📦 Inventario vivo</button>
+          <button class="tab-btn" data-target="pane-precios">💲 Tarifas 2025</button>
+          <button class="tab-btn" data-target="pane-finanzas">💰 Caja & presupuesto</button>
+          <button class="tab-btn" data-target="pane-ventas">📈 Ventas & demanda</button>
+          <button class="tab-btn" data-target="pane-abonos">🧾 Control de abonos</button>
+          <button class="tab-btn" data-target="pane-app">📲 Cuaderno Digital</button>
+          <button class="tab-btn" data-target="pane-chat">🤖 Chatbot Don Bosco</button>
+          <button class="tab-btn" data-target="pane-base">🧵 Base sincronizada</button>
+        </div>
+
+        <div class="tab-content">
+          <section class="tab-pane active" id="pane-inventario">
+            <span class="badge-pill">Stock + IA</span>
+            <span class="badge-pill">Semáforo automático</span>
+            <p>El inventario se actualiza cada semana. La IA envía alertas cuando una talla baja del mínimo y sugiere la reposición precisa.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Prenda</th>
+                  <th>Tallas</th>
+                  <th>Stock actual</th>
+                  <th>Stock mínimo</th>
+                  <th>Precio 2025</th>
+                  <th>Acción sugerida</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Camiseta polo</td><td>4 - XXL</td><td>120</td><td>80</td><td>$25K - $35K</td><td>Disponible sin alerta</td></tr>
+                <tr><td>Sudadera completa</td><td>6 - XL</td><td>65</td><td>70</td><td>$110K - $139K</td><td>Reponer 30 juegos</td></tr>
+                <tr><td>Jardinera</td><td>4 - 14</td><td>48</td><td>40</td><td>$77K - $83K</td><td>Activar producción interna</td></tr>
+                <tr><td>Pantalón drill</td><td>6 - XXL</td><td>75</td><td>60</td><td>$56K - $61K</td><td>Sin novedad</td></tr>
+                <tr><td>Chaqueta impermeable</td><td>8 - XXL</td><td>32</td><td>35</td><td>$96K</td><td>Comprar 20 unidades</td></tr>
+              </tbody>
+            </table>
+            <div class="mini-grid">
+              <div class="mini-card">
+                <h4>Alertas directas</h4>
+                <p>Cuando se vende una talla crítica, mi abuelita recibe un mensaje automático con la cantidad sugerida para reponer.</p>
+              </div>
+              <div class="mini-card">
+                <h4>Picos anticipados</h4>
+                <p>TensorFlow pronostica demanda por curso. Así se adelantan compras antes de la temporada alta.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="tab-pane" id="pane-precios">
+            <span class="badge-pill">Lista oficial</span>
+            <span class="badge-pill">Ajuste +$1K / +$2K respecto 2024</span>
+            <p>Tarifas actualizadas para alimentar el chatbot, la app y los recibos automáticos.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Prenda</th>
+                  <th>Tallas</th>
+                  <th>Precio 2025 (COP)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Sudadera completa</td><td>10 · 12 · 14 · S · M · L · XL · XXL</td><td>109.000 · 111.000 · 116.000 · 124.000 · 130.000 · 134.000 · 138.000 · 141.000</td></tr>
+                <tr><td>Chaqueta sudadera</td><td>10 · 12 · 14 · S · M · L · XL · XXL</td><td>68.000 · 70.000 · 72.000 · 78.000 · 82.000 · 84.000 · 84.000 · 85.000</td></tr>
+                <tr><td>Chaqueta diario</td><td>10 · 12 · 14 · S · M · L · XL · XXL</td><td>76.000 · 78.000 · 78.000 · 82.000 · 84.000 · 86.000 · 88.000 · 96.000</td></tr>
+                <tr><td>Jardinera</td><td>10 · 12 · 14 · S · M · L · XL · XXL</td><td>77.000 · 77.000 · 77.000 · 79.000 · 80.000 · 80.000 · 81.000 · 83.000</td></tr>
+                <tr><td>Camiseta polo</td><td>10 · 12 · 14 · 16 · S · M · L · XL · XXL</td><td>25.000 · 26.000 · 27.000 · 30.000 · 31.000 · 32.000 · 33.000 · 34.000 · 35.000</td></tr>
+                <tr><td>Bata azul / blanca</td><td>12 · 14 · 16</td><td>71.000 · 72.000 · 73.000 / 39.000 · 40.000 · 41.000</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="tab-pane" id="pane-finanzas">
+            <span class="badge-pill">Caja modo arranque</span>
+            <span class="badge-pill">Marketing austero</span>
+            <p>Plan mensual para diciembre-enero. Prioriza inversión en materiales y automatización básica.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Concepto</th>
+                  <th>Monto mensual</th>
+                  <th>Descripción</th>
+                  <th>IA / Automatización</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Ingresos estimados</td><td>$45.600.000</td><td>Ventas temporada alta</td><td>Proyección TensorFlow</td></tr>
+                <tr><td>Materiales y confección</td><td>$21.000.000</td><td>Telones, bordados, tercerización</td><td>Alertas de reposición</td></tr>
+                <tr><td>Marketing</td><td>$950.000</td><td>Volantes, Instagram orgánico, difusión bot</td><td>Plantillas IA</td></tr>
+                <tr><td>Plataformas digitales</td><td>$1.050.000</td><td>WhatsApp API, Make.com, hosting dashboards</td><td>Chatbot + automatizaciones</td></tr>
+                <tr><td>Logística</td><td>$2.000.000</td><td>Domicilios Bogotá y alrededores</td><td>Rutas optimizadas</td></tr>
+                <tr><td>Utilidad esperada</td><td>$9.200.000</td><td>Reinversión y ahorro familiar</td><td>Reporte automatico semanal</td></tr>
+              </tbody>
+            </table>
+            <div class="timeline">
+              <div class="timeline-item"><strong>Semana 1:</strong> ajustes de precios, activación de bot y difusión en grupos.</div>
+              <div class="timeline-item"><strong>Semana 2:</strong> campaña “Anticipa tu uniforme” con segmentación IA.</div>
+              <div class="timeline-item"><strong>Semana 3:</strong> revisión de flujo de caja y planificación de compras.</div>
+            </div>
+          </section>
+
+          <section class="tab-pane" id="pane-ventas">
+            <span class="badge-pill">Escenario 2025</span>
+            <span class="badge-pill">Acciones recomendadas</span>
+            <p>El sistema sugiere movimientos concretos según la temporada y el comportamiento de los clientes.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Mes</th>
+                  <th>Ventas 2024</th>
+                  <th>Proyección 2025</th>
+                  <th>Variación</th>
+                  <th>Movimiento clave</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Noviembre</td><td>$18.3M</td><td>$22.6M</td><td>+23%</td><td>Campaña “Asegura tu uniforme”</td></tr>
+                <tr><td>Diciembre</td><td>$32.9M</td><td>$40.0M</td><td>+22%</td><td>Chatbot 24/7 con combos</td></tr>
+                <tr><td>Enero</td><td>$28.6M</td><td>$36.2M</td><td>+26%</td><td>Recordatorios y upselling personalizados</td></tr>
+                <tr><td>Febrero</td><td>$12.4M</td><td>$15.3M</td><td>+23%</td><td>Programa “Refuerza tu uniforme”</td></tr>
+              </tbody>
+            </table>
+            <div class="cta-row">
+              <a class="cta-pill" href="#pane-chat">Ver flujo del bot</a>
+              <a class="cta-pill" href="#pane-app">Ver cuaderno digital</a>
+            </div>
+          </section>
+
+          <section class="tab-pane" id="pane-abonos">
+            <span class="badge-pill">Recaudo 2025</span>
+            <span class="badge-pill">+22% frente 2024</span>
+            <p>El chatbot envía recordatorios con enlaces de pago. Mi abuelita controla todo desde la app en segundos.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Familia</th>
+                  <th>Abono 2024</th>
+                  <th>Abono 2025</th>
+                  <th>Saldo</th>
+                  <th>Acción automatizada</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>05 dic</td><td>Ruiz</td><td>$180.000</td><td>$220.000</td><td>$90.000</td><td>Link de pago + confirmación tallas</td></tr>
+                <tr><td>10 dic</td><td>Méndez</td><td>$150.000</td><td>$210.000</td><td>$60.000</td><td>Seguimiento 24h antes de entrega</td></tr>
+                <tr><td>14 dic</td><td>Páez</td><td>$135.000</td><td>$190.000</td><td>$80.000</td><td>Recordatorio automático + nota personalizada</td></tr>
+                <tr><td>20 dic</td><td>Calderón</td><td>$210.000</td><td>$260.000</td><td>$70.000</td><td>Llamada de cortesía + etiqueta prioridad</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="tab-pane" id="pane-app">
+            <span class="badge-pill">Cuaderno digital para mi abuelita</span>
+            <p>Una app web táctil, con botones grandes y lenguaje cotidiano, para que mi abuelita controle todo sin complicaciones.</p>
+            <div class="prototype-frame">
+              <div class="mini-grid">
+                <div class="mini-card">
+                  <h4>Pantalla “Hoy”</h4>
+                  <p>Pedidos por entregar, abonos pendientes e inventario crítico. Lo primero que ve al abrir la app.</p>
+                </div>
+                <div class="mini-card">
+                  <h4>Inventario semáforo</h4>
+                  <p>Verde = OK, amarillo = revisar, rojo = comprar. Un botón para sumar o restar unidades.</p>
+                </div>
+                <div class="mini-card">
+                  <h4>Agenda automática</h4>
+                  <p>El bot agenda citas y la app le muestra quién llega hoy, mañana y la próxima semana.</p>
+                </div>
+              </div>
+              <div class="mobile-mockup">
+                <div class="chat-bubble">
+                  ¡Buenos días! Hoy tienes 11 pedidos activos:
+                  <br>• 4 entregas
+                  <br>• 3 pruebas de talla
+                  <br>• 4 en confección
+                </div>
+                <div class="chat-bubble user">Ver entregas</div>
+                <div class="chat-bubble">
+                  Entregas:
+                  <br>• Familia Méndez · Sudadera 12 · Saldo $60.000
+                  <br>• Familia Rojas · Chaqueta S · Pagado
+                  <br>¿Registrar pago o reagendar?
+                </div>
+                <div class="chat-bubble user">Registrar pago Méndez</div>
+                <div class="chat-bubble">
+                  ¡Listo! Saldo actualizado y recibo enviado automáticamente.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="tab-pane" id="pane-chat">
+            <span class="badge-pill">WhatsApp Business</span>
+            <span class="badge-pill">Flujo con IA</span>
+            <p>El chatbot guía todo el proceso: cotiza, recolecta datos, agenda, registra abonos y crea el pedido para mi abuelita.</p>
+            <div class="prototype-frame">
+              <div class="mobile-mockup">
+                <div class="chat-bubble">
+                  Hola, soy el asistente de Jeanfer Sport. ¿Para quién es el uniforme?
+                  <br>1️⃣ Niño • 2️⃣ Niña • 3️⃣ Docente
+                </div>
+                <div class="chat-bubble user">Niña</div>
+                <div class="chat-bubble">
+                  ¿Qué talla necesitas? (10, 12, 14, 16, S, M, L, XL, XXL)
+                </div>
+                <div class="chat-bubble user">12</div>
+                <div class="chat-bubble">
+                  Elige prendas (separa con coma):
+                  <br>1 Sudadera • 2 Polo • 3 Chaqueta diario • 4 Jardinera • 5 Domicilio
+                </div>
+                <div class="chat-bubble user">1,4,5</div>
+                <div class="chat-bubble">
+                  Cotización:
+                  <br>• Sudadera 12 → $111.000
+                  <br>• Jardinera 12 → $77.000
+                  <br>• Domicilio Bogotá → $8.000
+                  <br>Total: $196.000
+                  <br>¿Confirmas pedido o deseas cita?
+                </div>
+                <div class="chat-bubble user">Confirmar</div>
+                <div class="chat-bubble">
+                  Escribe: Nombre / Curso / Teléfono / Forma de pago / Entrega.
+                </div>
+                <div class="chat-bubble user">
+                  Sara López / 7° / 3110000000 / Transferencia / Domicilio
+                </div>
+                <div class="chat-bubble">
+                  Perfecto. Entrega el 15 de diciembre. Recibirás recordatorios y puedes abonar aquí:
+                  <br><a style="color:#67e3c2" href="#">https://link.nequi/JeanferSport</a>
+                </div>
+              </div>
+            </div>
+            <div class="mini-grid">
+              <div class="mini-card">
+                <h4>Datos sincronizados</h4>
+                <p>Todo lo que responde la familia se guarda en la base central: talla, prendas, pago, entrega.</p>
+              </div>
+              <div class="mini-card">
+                <h4>Rutas inteligentes</h4>
+                <p>Si elige domicilio, el sistema etiqueta la zona y sugiere la mejor ruta junto con otros pedidos.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="tab-pane" id="pane-base">
+            <span class="badge-pill">Base unificada</span>
+            <p>El bot, la app y cualquier formulario alimentan la misma base. Mi abuelita ve la información en tiempo real.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Fecha</th>
+                  <th>Familia</th>
+                  <th>Productos</th>
+                  <th>Estado</th>
+                  <th>Abono</th>
+                  <th>Saldo</th>
+                  <th>Fuente</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>JS-2501</td><td>02-12-2025</td><td>Laura R.</td><td>Sudadera 12, Polo 12, Domicilio</td><td>En producción</td><td>$80.000</td><td>$65.000</td><td>Chatbot</td></tr>
+                <tr><td>JS-2502</td><td>03-12-2025</td><td>Camilo G.</td><td>Chaqueta diario M</td><td>Listo para entrega</td><td>$40.000</td><td>$44.000</td><td>App</td></tr>
+                <tr><td>JS-2503</td><td>04-12-2025</td><td>Valeria P.</td><td>Jardinera 6, Polo 6</td><td>En confección</td><td>$70.000</td><td>$44.000</td><td>Chatbot</td></tr>
+                <tr><td>JS-2504</td><td>05-12-2025</td><td>Andrés T.</td><td>Pantalón drill XL, Polo XL</td><td>Pendiente pago</td><td>$0</td><td>$90.000</td><td>Formulario web</td></tr>
+                <tr><td>JS-2505</td><td>06-12-2025</td><td>Juliana C.</td><td>Sudadera M, Chaqueta M</td><td>En tránsito</td><td>$120.000</td><td>$46.000</td><td>App</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2><span></span>Concluisón</h2>
+      <p>
+        Jeanfer Sport AI es mi manera de cuidar a mi abuelita. Automotizamos lo repetitivo para que pueda seguir revisando costuras,
+        escuchando historias de los padres y entregando cada uniforme con orgullo, sin que la temporada alta la destruya físicamente.
+        El proyecto demuestra que la transformación digital puede ser profundamente humana cuando se diseña desde el amor familiar.
+      </p>
+      <p>
+        Siguiendo la Unidad 3, unimos creatividad, datos y promoción con herramientas accesibles. El dashboard interactivo,
+        el Cuaderno Digital y el chatbot Don Bosco muestran que la inteligencia artificial puede hablar como nosotros, entender nuestras necesidades
+        y trabajar a nuestro ritmo. Ahora mi abuelita tiene indicadores claros, alertas útiles y tiempo extra para disfrutar de su familia.
+      </p>
+      <p>
+        Jeanfer Sport AI queda listo para implementarse, medir resultados y mejorar con cada temporada. Es un plan vivo que honra el legado de mi abuelita,
+        fortalece el vínculo con el colegio y abre oportunidades para que otros talleres familiares también den el salto sin perder su identidad.
+      </p>
+    </section>
+
+    <section>
+      <h2><span></span>Referencias APA</h2>
+      <div class="references">
+        <p>Dodgson, M., &amp; Gann, D. (2019). <em>Innovación</em>. Antoni Bosch Editor.</p>
+        <p>Hansen Gómez, E. (2025). <em>Pensar (con) algoritmos: IA y vida cotidiana</em>. Especialización en Diseño y Creación con IA.</p>
+        <p>Indiegogo. (s. f.). <em>Indiegogo</em>. https://www.indiegogo.com</p>
+        <p>Kickstarter. (s. f.). <em>Kickstarter</em>. https://www.kickstarter.com</p>
+        <p>Manovich, L. (2013). <em>El software toma el mando</em>. Editorial UOC.</p>
+        <p>Ortiz Rincón, S. A. (2025). <em>Aplicación del Design Service como valor diferencial</em>. Proyecto aplicado.</p>
+        <p>Pine, B. J., &amp; Gilmore, J. H. (1999). <em>The experience economy</em>. Harvard Business School Press.</p>
+        <p>Shostack, G. L. (1984). Designing services that deliver. <em>Harvard Business Review</em>, 62(1), 133-139.</p>
+        <p>Tyson, W. (2010). <em>Pitch perfect: Communicating with traditional and social media</em>. Routledge.</p>
+        <p>Westerman, G. (2014). <em>Leading digital</em>. Harvard Business Review Press.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Jeanfer Sport AI · Informe elaborado por Gabriela Narváez Pardo · Contacto: +57 317 470 3740 · WhatsApp disponible 24/7 con chatbot asistido por IA.
+  </footer>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+
+        const targetId = button.dataset.target;
+        const targetPane = document.getElementById(targetId);
+
+        button.classList.add('active');
+        if (targetPane) targetPane.classList.add('active');
+        targetPane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
